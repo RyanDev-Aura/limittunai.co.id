@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LimitTunai — Solusi Likuiditas Limit Kartu Kredit & PayLater Terpercaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E3A8A',
+                            900: '#0F172A',
+                            950: '#090E1A',
+                        },
+                        emerald: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        sky: {
+                            50: '#F0F9FF',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.06)',
+                        'card': '0 20px 50px -12px rgba(2, 132, 199, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        /* Custom Range Slider untuk Tampilan Banking */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.45);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-sky-600 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR / HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Modern -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-navy-800 via-sky-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-sky-600/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-heading font-extrabold text-xl tracking-tight text-navy-900">Limit<span class="text-sky-600">Tunai</span></span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md">ID</span>
+                        </div>
+                        <span class="block text-[11px] font-medium text-slate-500 -mt-0.5">Digital Credit Liquidity</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#kalkulator" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Simulasi Invoice</a>
+                    <a href="#struktur-biaya" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Struktur Biaya</a>
+                    <a href="#layanan" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Layanan Limit</a>
+                    <a href="#keamanan" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">Keamanan</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Operational Badge, CTA & Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span>Online • Proses 5 Menit</span>
+                    </div>
+
+                    <button onclick="openApplyModal()" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-sky-600 hover:to-emerald-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-navy-900/15 transition-all active:scale-95">
+                        <span>Cairkan Sekarang</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <div class="flex items-center gap-2 px-3 py-2 mb-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Layanan Online 24/7 • Rata-rata Cair 5 Menit</span>
+            </div>
+            <a href="#kalkulator" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Simulasi Pencairan & Invoice</a>
+            <a href="#struktur-biaya" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Transparansi Struktur Biaya</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Layanan Limit</a>
+            <a href="#keamanan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">Keamanan & Privasi</a>
+            <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">FAQ</a>
+            <div class="pt-3">
+                <button onclick="openApplyModal()" class="w-full flex justify-center items-center gap-2 bg-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-md">
+                    <span>Cairkan Limit Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (FRESH BANKING / FINTECH) ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-50/80 via-white to-slate-50/60 pt-10 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-100">
+        <!-- Soft Ambient Blobs -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-sky-200/30 blur-3xl"></div>
+            <div class="absolute top-40 -left-24 w-[420px] h-[420px] rounded-full bg-emerald-200/30 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Left Column: Institutional Fintech Value Proposition -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200/80 shadow-sm text-navy-800 text-xs font-semibold mb-6">
+                        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-sky-100 text-sky-600">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span>Solusi Likuiditas Kredit & PayLater Terverifikasi</span>
+                    </div>
+                    
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-navy-900 leading-[1.14] tracking-tight mb-6">
+                        Cairkan Limit Kredit & PayLater ke Rekening dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">Aman & Transparan</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Konversi limit Kartu Kredit, PayLater, hingga Kartu Kredit Digital menjadi dana tunai secara instan. Struktur biaya transparan memisahkan <strong class="text-navy-900 font-semibold">MDR Payment Gateway/Bank</strong> saat pembayaran invoice dan <strong class="text-navy-900 font-semibold">Biaya Layanan Jasa</strong> setelah transaksi berhasil.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10">
+                        <a href="#kalkulator" class="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/25 transition-all active:scale-95">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            <span>Hitung Simulasi Pencairan</span>
+                        </a>
+                        <button onclick="openApplyModal()" class="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-navy-900 font-semibold px-7 py-4 rounded-2xl shadow-sm transition-all">
+                            <i data-lucide="headphones" class="w-5 h-5 text-sky-600"></i>
+                            <span>Hubungi Advisor 24/7</span>
+                        </button>
+                    </div>
+
+                    <!-- Banking Trust Badges -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-slate-200/80">
+                        <div class="flex items-center justify-center lg:justify-start gap-3 bg-white/80 p-3 rounded-2xl border border-slate-200/60">
+                            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="lock" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-xs text-navy-900">Enkripsi SSL 256-Bit</p>
+                                <p class="text-[11px] text-slate-500">Gateway Resmi Terproteksi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-3 bg-white/80 p-3 rounded-2xl border border-slate-200/60">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="eye-off" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-xs text-navy-900">Tanpa CVV / PIN / OTP</p>
+                                <p class="text-[11px] text-slate-500">100% Zero-Credential</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-3 bg-white/80 p-3 rounded-2xl border border-slate-200/60">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-navy-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-xs text-navy-900">Transfer Real-Time</p>
+                                <p class="text-[11px] text-slate-500">Semua Bank & E-Wallet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Digital Banking Dashboard & Virtual Card Illustration -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Main Digital Banking Card Mockup -->
+                        <div class="bg-white border border-slate-200/90 p-6 sm:p-7 rounded-3xl shadow-card relative overflow-hidden">
+                            <!-- Top Virtual Card Visual -->
+                            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-sky-700 text-white p-5 rounded-2xl mb-6 relative overflow-hidden shadow-lg">
+                                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-400/20 blur-xl"></div>
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="text-xs font-bold tracking-wider uppercase text-sky-200">LimitTunai Instant</span>
+                                    <div class="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-300">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                        <span>Terverifikasi</span>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <p class="text-[11px] text-sky-200 mb-0.5">Dana Bersih Ditransfer</p>
+                                    <p class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight tabular-nums">Rp 19.560.000</p>
+                                </div>
+                                <div class="flex justify-between items-center text-[11px] text-sky-100/90 pt-3 border-t border-white/15">
+                                    <span>BCA •••• 4910 (Budi S.)</span>
+                                    <span class="font-semibold text-emerald-300">BI-FAST • Rp 0 Admin</span>
+                                </div>
+                            </div>
+
+                            <!-- Transaction Receipt Breakdown -->
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                                    <span class="font-bold text-navy-900">Simulasi Tagihan & Checkout Invoice</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">Transparan</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Target Dana Bersih ke Rekening</span>
+                                    <span class="font-bold text-emerald-600 tabular-nums">Rp 10.000.000</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Biaya Layanan Jasa LimitTunai (2.2%)</span>
+                                    <span class="font-semibold text-navy-900 tabular-nums">+ Rp 220.000</span>
+                                </div>
+                                <div class="flex justify-between text-slate-700 font-semibold">
+                                    <span>Nominal Tagihan Invoice Diterbitkan</span>
+                                    <span class="text-navy-900 tabular-nums">Rp 10.220.000</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Est. Biaya Transaksi Gateway saat Checkout (1.9%)</span>
+                                    <span class="font-semibold text-amber-700 tabular-nums">+ Rp 194.180</span>
+                                </div>
+                                <div class="flex justify-between text-slate-700 pt-2 border-t border-slate-100 font-bold">
+                                    <span>Est. Total Akhir Dibayar di Checkout</span>
+                                    <span class="text-navy-900 tabular-nums">Rp 10.414.180</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Satisfaction Pill -->
+                        <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-soft border border-slate-200/80 absolute -bottom-5 -left-6">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="badge-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-navy-900">Rp 48,5 Miliar+</p>
+                                <p class="text-[11px] text-slate-500">Limit Tersalurkan Tahun Ini</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KALKULATOR SIMULASI PENCAIRAN INTERAKTIF ==================== -->
+    <section id="kalkulator" class="py-16 lg:py-24 bg-slate-50/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/70">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    <span>Simulasi Real-Time & Penyesuaian Invoice</span>
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-3 mb-3">Kalkulator Pencairan Bersih vs Tagihan Invoice</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Hitung secara transparan total invoice yang perlu dibayar agar dana bersih masuk utuh ke rekening Anda setelah memperhitungkan MDR Payment Gateway/Bank dan biaya layanan jasa LimitTunai.</p>
+            </div>
+
+            <!-- Mode Toggle Bar -->
+            <div class="max-w-xl mx-auto mb-6 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-sm grid grid-cols-2 gap-1.5">
+                <button type="button" id="mode-net-btn" onclick="setCalcMode('net')"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Hitung dari Target Dana Bersih</span>
+                </button>
+                <button type="button" id="mode-gross-btn" onclick="setCalcMode('gross')"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="receipt" class="w-4 h-4 text-sky-600"></i>
+                    <span>Hitung dari Total Limit Digesek</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-200/90 overflow-hidden">
+                <div class="grid lg:grid-cols-12">
+                    <!-- Left Side: Controls (7 Columns) -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8 border-b lg:border-b-0 lg:border-r border-slate-200/80">
+                        <!-- Step 1: Pilih Kategori & Provider -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="text-sm font-bold text-navy-900 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center font-bold">1</span>
+                                    <span>Pilih Metode Pembayaran / Penyedia Limit</span>
+                                </label>
+                                <span id="provider-category-tag" class="text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-lg">Kartu Kredit Bank</span>
+                            </div>
+
+                            <!-- Category Filter Pills inside Calculator -->
+                            <div class="flex gap-1.5 p-1 bg-slate-100 rounded-xl mb-3.5 overflow-x-auto">
+                                <button type="button" onclick="setCalcCategory('all')" class="calc-cat-btn flex-1 py-1.5 px-3 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap" data-cat="all">Semua</button>
+                                <button type="button" onclick="setCalcCategory('cc')" class="calc-cat-btn flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all whitespace-nowrap" data-cat="cc">Kartu Kredit</button>
+                                <button type="button" onclick="setCalcCategory('merchant')" class="calc-cat-btn flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all whitespace-nowrap" data-cat="merchant">Merchant / QRIS</button>
+                                <button type="button" onclick="setCalcCategory('paylater')" class="calc-cat-btn flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all whitespace-nowrap" data-cat="paylater">PayLater</button>
+                                <button type="button" onclick="setCalcCategory('digital')" class="calc-cat-btn flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all whitespace-nowrap" data-cat="digital">CC Digital</button>
+                            </div>
+
+                            <!-- Provider Selection Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1" id="platform-selector">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Input & Slider Nominal -->
+                        <div>
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                                <label for="amount-input" class="text-sm font-bold text-navy-900 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center font-bold">2</span>
+                                    <span id="amount-input-label">Target Dana Bersih yang Ingin Diterima</span>
+                                </label>
+                                <span class="text-xs font-medium text-slate-500">Min Rp 500rb — Maks Rp 100jt</span>
+                            </div>
+
+                            <!-- Banking Style Amount Input -->
+                            <div class="relative flex items-center">
+                                <span class="absolute left-4 font-heading font-bold text-slate-400 text-xl">Rp</span>
+                                <input type="text" id="amount-input" value="10.000.000" inputmode="numeric"
+                                    class="w-full pl-14 pr-4 py-4 bg-slate-50 border-2 border-slate-200 focus:border-sky-600 focus:bg-white rounded-2xl font-heading font-extrabold text-2xl sm:text-3xl text-navy-900 tabular-nums outline-none transition-all">
+                            </div>
+
+                            <!-- Slider -->
+                            <div class="mt-5">
+                                <input type="range" id="amount-slider" min="500000" max="100000000" step="500000" value="10000000"
+                                    class="w-full bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-2 tabular-nums">
+                                    <span>Rp 500rb</span>
+                                    <span>Rp 25 Jt</span>
+                                    <span>Rp 50 Jt</span>
+                                    <span>Rp 75 Jt</span>
+                                    <span>Rp 100 Jt</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Presets -->
+                            <div class="flex flex-wrap items-center gap-2 mt-4">
+                                <span class="text-xs font-medium text-slate-400 mr-1">Pilih Cepat:</span>
+                                <button type="button" onclick="setQuickAmount(1000000)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 border border-transparent hover:border-sky-200 text-slate-700 transition-all">1 Jt</button>
+                                <button type="button" onclick="setQuickAmount(5000000)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 border border-transparent hover:border-sky-200 text-slate-700 transition-all">5 Jt</button>
+                                <button type="button" onclick="setQuickAmount(10000000)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 border border-transparent hover:border-sky-200 text-slate-700 transition-all">10 Jt</button>
+                                <button type="button" onclick="setQuickAmount(25000000)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 border border-transparent hover:border-sky-200 text-slate-700 transition-all">25 Jt</button>
+                                <button type="button" onclick="setQuickAmount(50000000)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 border border-transparent hover:border-sky-200 text-slate-700 transition-all">50 Jt</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Banking Receipt Summary (5 Columns) -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-sky-50/40 p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rincian Invoice & Pencairan</span>
+                                    <h3 id="selected-platform-title" class="font-heading font-bold text-base text-navy-900 mt-0.5">Kartu Kredit (BCA/BNI/BRI/Mandiri)</h3>
+                                </div>
+                                <span id="selected-rate-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700 shrink-0">Jasa 2.2%</span>
+                            </div>
+
+                            <!-- Breakdown List -->
+                            <div class="space-y-3 my-5 text-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Dana Bersih Masuk Rekening</span>
+                                    <span id="summary-net-line" class="font-bold text-emerald-600 tabular-nums">Rp 10.000.000</span>
+                                </div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <span class="text-slate-600 block">Biaya Layanan LimitTunai (<span id="summary-service-rate">2.2%</span>)</span>
+                                        <span class="text-[11px] text-slate-400">Ditambahkan ke nominal invoice</span>
+                                    </div>
+                                    <span id="summary-service-fee" class="font-semibold text-navy-900 tabular-nums shrink-0">+ Rp 220.000</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t border-slate-200/80">
+                                    <span class="font-bold text-navy-900">Nominal Tagihan Invoice Diterbitkan</span>
+                                    <span id="summary-invoice-issued" class="font-extrabold text-sky-700 tabular-nums">Rp 10.220.000</span>
+                                </div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <span class="text-slate-600 block">Est. Biaya Transaksi Gateway/Bank (<span id="summary-gateway-rate">1.9%</span>)</span>
+                                        <span class="text-[11px] text-slate-400">Otomatis ditambahkan saat pilih metode bayar</span>
+                                    </div>
+                                    <span id="summary-gateway-fee" class="font-semibold text-amber-700 tabular-nums shrink-0">+ Rp 194.180</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-1">
+                                    <span class="text-slate-600">Biaya Admin Transfer BI-FAST</span>
+                                    <span class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md text-xs">GRATIS (Rp 0)</span>
+                                </div>
+                            </div>
+
+                            <!-- Highlight Box: Total Nominal Invoice vs Dana Bersih -->
+                            <div id="summary-highlight-box" class="bg-white border-2 border-sky-500/30 rounded-2xl p-5 shadow-sm mb-4">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span id="highlight-box-label" class="text-xs font-bold text-navy-900">Nominal Invoice Diterbitkan</span>
+                                    <span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                                        <i data-lucide="zap" class="w-3 h-3"></i>
+                                        <span id="summary-time">5 - 10 Menit</span>
+                                    </span>
+                                </div>
+                                <p id="highlight-box-value" class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight tabular-nums">Rp 10.220.000</p>
+                                <p id="highlight-box-sub" class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                                    Invoice diterbitkan sebesar <strong>Rp 10.220.000</strong> (Dana Bersih + Jasa 2.2%). Saat checkout, gateway menambahkan biaya transaksi ~1.9% (est. total bayar <strong>Rp 10.414.180</strong>).
+                                </p>
+                            </div>
+
+                            <!-- Disclaimer Note -->
+                            <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl p-3 mb-5 flex items-start gap-2.5">
+                                <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <p class="text-[11px] text-amber-900 leading-relaxed">
+                                    <strong>Catatan Transparansi:</strong> Tagihan invoice disetting sebesar <em>Target Dana Bersih + Biaya Layanan LimitTunai</em>. Biaya transaksi payment gateway/bank (seperti 1,9% pada halaman checkout) ditambahkan otomatis sesuai metode pembayaran yang Anda pilih.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="openApplyModal()" class="w-full py-4 px-6 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 transition-all active:scale-95">
+                            <span>Lanjut Ajukan Pencairan</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3B. TRANSPARANSI STRUKTUR BIAYA & TABEL FEE GATEWAY ==================== -->
+    <section id="struktur-biaya" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                    <span>Keterbukaan Biaya Penuh</span>
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-3 mb-3">Transparansi Struktur Biaya & Pembayaran Invoice</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Kami memisahkan secara tegas antara biaya pemrosesan transaksi oleh bank/payment gateway saat pembayaran invoice dan biaya layanan jasa pencairan LimitTunai.</p>
+            </div>
+
+            <!-- 2-Column Explanation Cards -->
+            <div class="grid lg:grid-cols-2 gap-6 mb-12">
+                <!-- Card 1: Mekanisme Penyesuaian Invoice -->
+                <div class="bg-gradient-to-br from-sky-50/80 via-white to-slate-50 p-7 sm:p-8 rounded-3xl border border-sky-200/80 shadow-soft">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Komponen Biaya 01 & 02</span>
+                            <h3 class="font-heading font-extrabold text-lg text-navy-900">Cara Kerja Penyesuaian Nominal Invoice</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-slate-600 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span><strong class="text-navy-900">Nominal Tagihan Invoice Diterbitkan:</strong> Invoice dibuat sebesar <strong>Target Dana Bersih + Biaya Layanan Jasa LimitTunai</strong> (misalnya Rp 10.000.000 + 2,2% = <strong>Rp 10.220.000</strong>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span><strong class="text-navy-900">Biaya Transaksi Gateway saat Checkout:</strong> Ketika Anda membuka tautan invoice dan memilih metode pembayaran (Kartu Kredit, QRIS, Merchant Digital, atau PayLater), sistem payment gateway menambahkan biaya transaksi sesuai metode pilihan Anda.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span><strong class="text-navy-900">Dana Bersih Masuk Utuh:</strong> Setelah pembayaran invoice terkonfirmasi, dana bersih sesuai target langsung ditransfer ke rekening Anda tanpa potongan tambahan lagi.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Contoh Simulasi Nyata Rp 10.000.000 -->
+                <div class="bg-navy-900 text-white p-7 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Studi Kasus Nyata</span>
+                                <h3 class="font-heading font-extrabold text-lg text-white">Simulasi Pencairan Bersih Rp 10.000.000</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                        Jika Anda ingin menerima dana bersih <strong class="text-white">Rp 10.000.000</strong> ke rekening menggunakan Kartu Kredit BCA/Mandiri (Jasa LimitTunai 2.2% + Biaya Transaksi Checkout 1.9%):
+                    </p>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">Target Dana Bersih Masuk Rekening</span>
+                            <span class="font-bold text-emerald-400 tabular-nums">Rp 10.000.000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">Biaya Layanan Jasa LimitTunai (2.2%)</span>
+                            <span class="font-semibold text-white tabular-nums">+ Rp 220.000</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-white/10 font-bold">
+                            <span class="text-sky-300">Nominal Tagihan Invoice Diterbitkan</span>
+                            <span class="text-white tabular-nums">Rp 10.220.000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300">Biaya Transaksi Gateway Checkout (1.9%)</span>
+                            <span class="font-semibold text-amber-300 tabular-nums">+ Rp 194.180</span>
+                        </div>
+                        <div class="pt-2.5 border-t border-white/15 flex justify-between items-center font-heading font-extrabold text-base">
+                            <span class="text-emerald-300">Est. Total Pembayaran di Checkout</span>
+                            <span class="text-white tabular-nums">Rp 10.414.180</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Table: Biaya Pemrosesan Payment Gateway / Bank & Penyedia Limit -->
+            <div class="bg-slate-50/80 border border-slate-200/90 rounded-3xl overflow-hidden shadow-soft">
+                <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-sky-800 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg">Referensi Biaya Pemrosesan Payment Gateway / Bank & Penyedia Limit</h3>
+                        <p class="text-xs text-sky-200">Acuan biaya MDR transaksi digital saat pembayaran invoice berdasarkan metode pembayaran yang digunakan</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-3 py-1.5 rounded-full text-emerald-300 self-start sm:self-auto">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>Standar Gateway Resmi</span>
+                    </span>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+                    <!-- Column 1: Kartu Kredit -->
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="font-heading font-bold text-sm text-navy-900">Kartu Kredit Bank</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs">
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">BCA, BNI, BRI, Mandiri</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,5% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">Bank Lainnya (Visa/MC/JCB)</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,6% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">AMEX (Semua Bank)</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,7% – 2,1%</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Merchant Pembayaran Digital -->
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="font-heading font-bold text-sm text-navy-900">Merchant Digital</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs">
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">Blibli / Tokopedia (CC)</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,55% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">Shopee (Non-Kartu Kredit)</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,45% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">Tokopedia (Non-CC)</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">Rp 1.000 – 2.500</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: QRIS & E-Wallet -->
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-navy-800 flex items-center justify-center">
+                                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="font-heading font-bold text-sm text-navy-900">QRIS & E-Wallet</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs">
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">QRIS Payment Gateway</span>
+                                <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">0,7%</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">OVO / E-Wallet</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,7% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">Virtual Account Bank</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">Rp 0 – 3.500</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: PayLater & CC Digital -->
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="font-heading font-bold text-sm text-navy-900">PayLater & CC Digital</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs">
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">Paper Horizon / Card</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,4% – 1,9%</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b border-slate-200/60">
+                                <span class="text-slate-600 font-medium">SPayLater / Kredivo</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">1,9% – 2,2%</span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-slate-600 font-medium">Akulaku / Indodana / Nex</span>
+                                <span class="font-bold text-navy-900 bg-white px-2 py-0.5 rounded border border-slate-200">2,0% – 2,5%</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-100/80 px-6 py-3.5 border-t border-slate-200/80 text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+                    <span>* Biaya di atas merupakan estimasi biaya pemrosesan payment gateway/penyedia limit saat transaksi invoice dilakukan (di luar fee layanan jasa LimitTunai).</span>
+                    <span class="font-semibold text-navy-900 shrink-0">Update Ketentuan 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. LAYANAN & PLATFORM YANG DIDUKUNG ==================== -->
+    <section id="layanan" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Ekosistem Pembayaran Lengkap</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2 mb-3">Platform & Limit yang Didukung</h2>
+                    <p class="text-slate-600 text-sm sm:text-base">Mendukung pencairan dari berbagai penerbit kartu kredit bank konvensional, aplikasi PayLater terpopuler, hingga kartu kredit virtual generasi baru.</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="filterServices('all')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all" data-filter="all">Semua</button>
+                    <button onclick="filterServices('cc')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="cc">Kartu Kredit Bank</button>
+                    <button onclick="filterServices('paylater')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="paylater">PayLater</button>
+                    <button onclick="filterServices('digital')" class="service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="digital">CC Digital</button>
+                </div>
+            </div>
+
+            <!-- Grid Cards -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Cards injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. STANDAR KEAMANAN & PRIVASI TRANSAKSI ==================== -->
+    <section id="keamanan" class="py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span>Keamanan Tingkat Perbankan</span>
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-3 mb-4 leading-tight">
+                        Standar Keamanan & Privasi Transaksi
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Kami merancang protokol transaksi yang melindungi kredensial finansial Anda sepenuhnya. Anda memegang kendali penuh atas setiap otorisasi pembayaran dari perangkat Anda sendiri.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/80 flex items-start gap-3">
+                        <i data-lucide="info" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-navy-900">Peringatan Keamanan:</strong> Tim LimitTunai tidak pernah menghubungi Anda untuk meminta kode OTP, PIN aplikasi, password, ataupun 3 digit kode CVV di belakang kartu.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right 4 Security Pillars -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+                            <i data-lucide="globe-lock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-900 mb-2">Gateway Merchant Resmi</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pembayaran diproses melalui tautan checkout e-commerce dan payment gateway berlisensi dengan enkripsi TLS/SSL penuh.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="key-round" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-900 mb-2">Kebijakan Zero-Credential</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Sistem kami tidak menyimpan nomor kartu, masa berlaku, CVV, maupun kredensial login akun PayLater Anda.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-navy-800 flex items-center justify-center mb-4">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-900 mb-2">Bukti Transfer & Audit Jelas</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Setiap pencairan disertai nomor referensi transaksi dan resi transfer perbankan resmi (BI-FAST / RTOL) yang valid.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-900 mb-2">Jaminan Dana Masuk Instan</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Verifikasi otomatis memastikan dana langsung dikirim ke rekening atas nama Anda dalam hitungan menit tanpa tertahan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ALUR CARA KERJA 4 LANGKAH ==================== -->
+    <section id="cara-kerja" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Proses Terstruktur</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2 mb-3">Cara Kerja Pencairan Limit</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Empat langkah praktis layaknya transfer antarbank digital.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-slate-50/70 p-7 rounded-3xl border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-navy-900 text-white font-heading font-extrabold text-sm flex items-center justify-center">01</span>
+                        <i data-lucide="calculator" class="w-6 h-6 text-sky-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Simulasi & Ajukan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Hitung nominal pencairan di kalkulator dan isi tujuan rekening bank atau e-wallet Anda.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-slate-50/70 p-7 rounded-3xl border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-navy-900 text-white font-heading font-extrabold text-sm flex items-center justify-center">02</span>
+                        <i data-lucide="link" class="w-6 h-6 text-sky-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Terima Tautan Resmi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Advisor kami mengirimkan tautan checkout merchant terverifikasi sesuai nominal pengajuan.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-slate-50/70 p-7 rounded-3xl border border-slate-200/80 hover:bg-white hover:shadow-soft transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-navy-900 text-white font-heading font-extrabold text-sm flex items-center justify-center">03</span>
+                        <i data-lucide="smartphone-nfc" class="w-6 h-6 text-sky-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Otorisasi Mandiri</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Selesaikan pembayaran langsung di aplikasi PayLater atau kartu kredit Anda dengan aman.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-gradient-to-br from-emerald-50 to-sky-50/60 p-7 rounded-3xl border border-emerald-200 hover:shadow-soft transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-heading font-extrabold text-sm flex items-center justify-center">04</span>
+                        <i data-lucide="landmark" class="w-6 h-6 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">Dana Masuk Rekening</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Dana bersih langsung ditransfer instan melalui BI-FAST dalam rata-rata waktu 5 menit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. STATISTIK KEPERCAYAAN & TESTIMONI ==================== -->
+    <section id="testimoni" class="py-16 lg:py-24 bg-slate-50/80 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Trust Metrics Banner -->
+            <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-sky-800 rounded-3xl p-8 sm:p-10 text-white shadow-xl mb-16">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-sky-300 mb-1">Total Pencairan</p>
+                        <p class="font-heading font-extrabold text-3xl sm:text-4xl tabular-nums">Rp 48,5 M+</p>
+                        <p class="text-xs text-slate-300 mt-1">Tersalurkan ke nasabah</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1">Kecepatan Transfer</p>
+                        <p class="font-heading font-extrabold text-3xl sm:text-4xl text-emerald-400 tabular-nums">4 Menit</p>
+                        <p class="text-xs text-slate-300 mt-1">Rata-rata waktu proses</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-sky-300 mb-1">Transaksi Sukses</p>
+                        <p class="font-heading font-extrabold text-3xl sm:text-4xl tabular-nums">18.200+</p>
+                        <p class="text-xs text-slate-300 mt-1">Seluruh bank & e-wallet</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1">Kepuasan Pengguna</p>
+                        <p class="font-heading font-extrabold text-3xl sm:text-4xl tabular-nums">4.95 / 5</p>
+                        <p class="text-xs text-slate-300 mt-1">Dari ulasan terverifikasi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pengalaman Nasabah</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">Dipercaya Pelaku Usaha & Profesional</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-24">
+                <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Terverifikasi</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">"Tampilannya rapi banget kayak aplikasi bank digital. Kalkulatornya akurat 100%, nggak ada potongan aneh-aneh pas dana masuk ke rekening BCA saya dalam 5 menit."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 font-bold text-sm flex items-center justify-center">RP</div>
+                        <div>
+                            <p class="text-sm font-bold text-navy-900">Rizky Pratama</p>
+                            <p class="text-xs text-slate-500">Kartu Kredit BCA • Rp 15.000.000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Terverifikasi</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">"Sangat terbantu untuk perputaran modal toko online. Proses pencairan SPayLater dan Kredivo dipandu dengan sopan dan tidak pernah diminta data sensitif."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center">DA</div>
+                        <div>
+                            <p class="text-sm font-bold text-navy-900">Dina Anggraini</p>
+                            <p class="text-xs text-slate-500">SPayLater & Kredivo • Rp 8.500.000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-soft">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Terverifikasi</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">"Jarang ada layanan yang support kartu kredit digital kayak Nex Card dan Jenius dengan rate serendah ini. Transfer ke SeaBank instan tanpa biaya admin."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 text-navy-800 font-bold text-sm flex items-center justify-center">HS</div>
+                        <div>
+                            <p class="text-sm font-bold text-navy-900">Hendra Saputra</p>
+                            <p class="text-xs text-slate-500">CC Digital Jenius • Rp 12.000.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 8. ACCORDION FAQ INTERAKTIF ==================== -->
+            <div id="faq" class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pusat Bantuan</span>
+                    <h2 class="font-heading font-extrabold text-3xl text-navy-900 mt-2">Pertanyaan yang Sering Diajukan</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-container">
+                    <!-- FAQ Items injected via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER PROFESIONAL ==================== -->
+    <footer class="bg-navy-900 text-slate-300 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-500 flex items-center justify-center text-white">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">Limit<span class="text-sky-400">Tunai</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed mb-5">
+                        Layanan pencairan limit kartu kredit, PayLater, dan kartu kredit digital dengan standar keamanan perbankan, transparansi biaya penuh, dan dukungan transfer instan 24/7.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-emerald-400 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Operasional 24 Jam • Senin – Minggu</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">Layanan & Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#kalkulator" class="hover:text-white transition-colors">Kalkulator Simulasi</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition-colors">Daftar Limit & Rate</a></li>
+                        <li><a href="#keamanan" class="hover:text-white transition-colors">Standar Keamanan</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-white transition-colors">Alur Pencairan</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ Bantuan</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">Kontak Bantuan & Kepatuhan</h4>
+                    <ul class="space-y-3 text-sm text-slate-400 mb-4">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
+                            <a href="https://wa.me/6285178253165" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp Official: +62 851-7825-3165</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
+                            <span>support@limittunai.id</span>
+                        </li>
+                    </ul>
+                    <p class="text-xs text-slate-500 leading-relaxed bg-slate-800/40 p-3.5 rounded-xl border border-slate-800">
+                        <strong>Disclaimer:</strong> LimitTunai merupakan layanan fasilitasi likuiditas transaksi merchant. Gunakan fasilitas limit kredit dan PayLater Anda secara bijak sesuai kemampuan pembayaran tagihan bulanan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 LimitTunai Digital Indonesia. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-4">
+                    <span>Enkripsi TLS 1.3</span>
+                    <span>•</span>
+                    <span>Kebijakan Zero-Credential</span>
+                    <span>•</span>
+                    <span>BI-FAST Ready</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 10. FLOATING ACTION BUTTON ==================== -->
+    <button onclick="openApplyModal()" aria-label="Konsultasi Pencairan"
+        class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-navy-900 hover:bg-sky-600 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-navy-900/30 border border-white/10 transition-all hover:scale-105 active:scale-95">
+        <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span class="font-bold text-sm">Ajukan / Chat Advisor</span>
+    </button>
+
+    <!-- ==================== 11. MODAL PENGAJUAN & LIVE TRACKING PROTOTYPE ==================== -->
+    <div id="apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-6 py-5 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Formulir Terenkripsi</span>
+                        <h3 class="font-heading font-bold text-lg leading-tight">Pengajuan Pencairan Limit</h3>
+                    </div>
+                </div>
+                <button onclick="closeApplyModal()" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: FORMULIR PENGAJUAN -->
+            <form id="apply-form" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-7 space-y-4">
+                <!-- Ringkasan Otomatis dari Kalkulator -->
+                <div class="bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200/80 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-semibold text-slate-600">Dana Bersih Masuk Rekening</span>
+                        <span id="modal-platform-badge" class="text-[11px] font-bold bg-white text-navy-900 px-2.5 py-0.5 rounded-lg border border-slate-200">Kartu Kredit</span>
+                    </div>
+                    <div class="flex justify-between items-baseline">
+                        <p id="modal-net-display" class="font-heading font-extrabold text-2xl text-emerald-700 tabular-nums">Rp 10.000.000</p>
+                        <span id="modal-invoice-display" class="text-xs font-bold text-navy-900 tabular-nums">Invoice: Rp 10.220.000</span>
+                    </div>
+                    <div id="modal-fee-breakdown" class="pt-2 border-t border-sky-200/60 flex justify-between text-[11px] text-slate-600 tabular-nums">
+                        <span>Jasa LimitTunai: Rp 220.000</span>
+                        <span>Est. Checkout Gateway: +Rp 194.180</span>
+                    </div>
+                </div>
+
+                <!-- Pilihan Provider & Nominal di dalam Modal (Bisa disesuaikan) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">Metode / Penyedia Limit</label>
+                        <select id="modal-provider-select" onchange="syncModalCalc()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm font-medium outline-none">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label id="modal-amount-label" class="block text-xs font-bold text-navy-900 mb-1.5">Target Dana Bersih (Rp)</label>
+                        <input type="text" id="modal-amount-input" oninput="syncModalAmountInput(this)" inputmode="numeric"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm font-bold tabular-nums outline-none">
+                    </div>
+                </div>
+
+                <!-- Tujuan Pencairan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">Bank / E-Wallet Tujuan</label>
+                        <select id="applicant-bank" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm font-medium outline-none">
+                            <option value="BCA">Bank BCA</option>
+                            <option value="Mandiri">Bank Mandiri</option>
+                            <option value="BRI">Bank BRI</option>
+                            <option value="BNI">Bank BNI</option>
+                            <option value="SeaBank">SeaBank</option>
+                            <option value="Bank Jago">Bank Jago</option>
+                            <option value="GoPay">GoPay</option>
+                            <option value="OVO">OVO</option>
+                            <option value="DANA">DANA</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">Nomor Rekening / E-Wallet</label>
+                        <input type="text" id="applicant-acc" required inputmode="numeric" placeholder="Contoh: 8821094812"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm tabular-nums outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">Nama Pemilik Rekening</label>
+                        <input type="text" id="applicant-name" required placeholder="Sesuai buku tabungan"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">Nomor WhatsApp Aktif</label>
+                        <input type="tel" id="applicant-wa" required placeholder="0812xxxxxxxx"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-sky-600 focus:bg-white rounded-xl text-sm tabular-nums outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all">
+                        <span>Buat Tiket & Lacak Status</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- STEP 2: TIKET & SIMULASI LIVE TRACKING TRANSAKSI -->
+            <div id="apply-success" class="hidden p-6 sm:p-7 space-y-5">
+                <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-800">Tiket Pengajuan Aktif</p>
+                            <p id="ticket-id-display" class="font-heading font-extrabold text-base text-navy-900">#LT-882940</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold bg-white text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">Prioritas</span>
+                </div>
+
+                <!-- Live Status Tracker Simulation -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+                    <p class="text-xs font-bold text-navy-900 flex items-center justify-between">
+                        <span>Simulasi Pelacakan Transaksi Real-Time</span>
+                        <span class="text-[11px] font-medium text-sky-600 animate-pulse">Live Preview</span>
+                    </p>
+                    <div class="space-y-2.5 text-xs" id="tracking-steps">
+                        <div class="flex items-center gap-2.5 text-emerald-700 font-semibold">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span>1. Pengajuan & Verifikasi Rekening Tujuan</span>
+                        </div>
+                        <div id="track-step-2" class="flex items-center gap-2.5 text-sky-700 font-semibold">
+                            <i data-lucide="loader-2" class="w-4 h-4 text-sky-600 animate-spin shrink-0"></i>
+                            <span>2. Menyiapkan Tautan Merchant Resmi...</span>
+                        </div>
+                        <div id="track-step-3" class="flex items-center gap-2.5 text-slate-400">
+                            <i data-lucide="circle" class="w-4 h-4 shrink-0"></i>
+                            <span>3. Otorisasi Pembayaran oleh Nasabah</span>
+                        </div>
+                        <div id="track-step-4" class="flex items-center gap-2.5 text-slate-400">
+                            <i data-lucide="circle" class="w-4 h-4 shrink-0"></i>
+                            <span>4. Transfer Instan BI-FAST ke Rekening</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Data -->
+                <div id="wa-preview-box" class="bg-white border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5">
+                    <!-- Dynamic summary -->
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="copyTicketText()" class="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Detail Tiket</span>
+                    </button>
+                    <a id="wa-direct-btn" href="https://wa.me/6285178253165" target="_blank" rel="noopener noreferrer" onclick="simulateWhatsAppRedirect()" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Konfirmasi WhatsApp</span>
+                    </a>
+                </div>
+                <p id="copy-feedback" class="text-center text-xs font-semibold text-emerald-600 hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Data Provider Lengkap (Memisahkan Biaya Layanan Jasa LimitTunai vs Estimasi Fee Gateway/Bank)
+        const platforms = [
+            { id: 'cc-major', name: 'KK BCA / BNI / BRI / Mandiri', sub: 'Visa / Mastercard / JCB', category: 'cc', catLabel: 'Kartu Kredit Bank Utama', serviceRate: 0.022, gatewayRate: 0.019, time: '5 - 10 Menit' },
+            { id: 'cc-other', name: 'KK Bank Lainnya', sub: 'CIMB / Danamon / Permata / Mega', category: 'cc', catLabel: 'Kartu Kredit Bank', serviceRate: 0.023, gatewayRate: 0.019, time: '5 - 10 Menit' },
+            { id: 'cc-amex', name: 'Kartu Kredit AMEX', sub: 'American Express Semua Bank', category: 'cc', catLabel: 'Kartu Kredit AMEX', serviceRate: 0.025, gatewayRate: 0.021, time: '5 - 15 Menit' },
+            { id: 'merchant-cc', name: 'Tokopedia / Blibli (CC)', sub: 'Merchant Pembayaran Digital', category: 'merchant', catLabel: 'Merchant Digital', serviceRate: 0.022, gatewayRate: 0.019, time: '5 - 10 Menit' },
+            { id: 'qris-ewallet', name: 'QRIS / OVO Gateway', sub: 'QRIS 0.7% • OVO 1.9%', category: 'merchant', catLabel: 'QRIS & E-Wallet', serviceRate: 0.022, gatewayRate: 0.007, time: '5 Menit' },
+            { id: 'spaylater', name: 'SPayLater (Shopee)', sub: 'Merchant Non-CC / PayLater', category: 'paylater', catLabel: 'PayLater', serviceRate: 0.025, gatewayRate: 0.019, time: '5 - 15 Menit' },
+            { id: 'kredivo', name: 'Kredivo PayLater', sub: 'Limit 30 Hari / Cicilan', category: 'paylater', catLabel: 'PayLater', serviceRate: 0.025, gatewayRate: 0.020, time: '5 - 10 Menit' },
+            { id: 'akulaku', name: 'Akulaku / Indodana / Atome', sub: 'PayLater Belanja', category: 'paylater', catLabel: 'PayLater', serviceRate: 0.028, gatewayRate: 0.022, time: '10 - 15 Menit' },
+            { id: 'cc-digital', name: 'CC Digital & Paper Card', sub: 'Paper Horizon / Jenius / Nex / Honest', category: 'digital', catLabel: 'CC Digital & Virtual', serviceRate: 0.024, gatewayRate: 0.019, time: '5 - 10 Menit' }
+        ];
+
+        // 2. Data Grid Layanan & Platform
+        const servicesData = [
+            { name: 'Kartu Kredit BCA / Mandiri / BNI / BRI', category: 'cc', rate: 'Jasa 2.2% (+MDR 1.9%)', maxLimit: 'Rp 100 Juta', time: '5 Menit', badge: 'Rate Terendah', icon: 'credit-card', color: 'bg-sky-50 text-sky-600' },
+            { name: 'Kartu Kredit Bank Lain & AMEX', category: 'cc', rate: 'Jasa 2.3% - 2.5%', maxLimit: 'Rp 100 Juta', time: '5 - 15 Menit', badge: 'Semua Jaringan', icon: 'credit-card', color: 'bg-indigo-50 text-navy-800' },
+            { name: 'Shopee PayLater (SPayLater)', category: 'paylater', rate: 'Jasa 2.5% (+MDR 1.9%)', maxLimit: 'Rp 50 Juta', time: '5 - 15 Menit', badge: 'Populer', icon: 'shopping-bag', color: 'bg-orange-50 text-orange-600' },
+            { name: 'Kredivo PayLater', category: 'paylater', rate: 'Jasa 2.5% (+MDR 2.0%)', maxLimit: 'Rp 50 Juta', time: '5 - 10 Menit', badge: 'Cair Cepat', icon: 'zap', color: 'bg-sky-50 text-sky-600' },
+            { name: 'Akulaku / Indodana / Atome', category: 'paylater', rate: 'Jasa 2.8% (+MDR 2.2%)', maxLimit: 'Rp 30 Juta', time: '10 - 15 Menit', badge: 'Multi PayLater', icon: 'wallet', color: 'bg-rose-50 text-rose-600' },
+            { name: 'Merchant Tokopedia / Blibli / QRIS', category: 'cc', rate: 'Jasa 2.2% (+MDR 0.7%-1.9%)', maxLimit: 'Rp 75 Juta', time: '5 - 10 Menit', badge: 'Gateway Resmi', icon: 'qr-code', color: 'bg-emerald-50 text-emerald-600' },
+            { name: 'Jenius / Digibank / TMRW', category: 'digital', rate: 'Jasa 2.4% (+MDR 1.9%)', maxLimit: 'Rp 75 Juta', time: '5 - 10 Menit', badge: 'Digital Bank CC', icon: 'landmark', color: 'bg-cyan-50 text-cyan-700' },
+            { name: 'Paper Horizon / Nex / Honest Card', category: 'digital', rate: 'Jasa 2.4% (+MDR 1.4%-1.9%)', maxLimit: 'Rp 50 Juta', time: '5 - 10 Menit', badge: 'Virtual Card', icon: 'cpu', color: 'bg-teal-50 text-teal-700' }
+        ];
+
+        // 3. Data FAQ Lengkap (Memperjelas Biaya Layanan LimitTunai vs MDR Bank/Gateway)
+        const faqData = [
+            {
+                q: 'Bagaimana perhitungan nominal invoice dan biaya transaksi saat checkout?',
+                a: 'Nominal tagihan invoice yang kami terbitkan disetting sebesar Target Dana Bersih + Biaya Layanan Jasa LimitTunai (contoh: ingin cair bersih Rp 10.000.000 dengan jasa 2,2%, maka tagihan invoice yang diterbitkan adalah Rp 10.220.000). Selanjutnya, saat Anda memilih metode pembayaran di halaman checkout, sistem payment gateway/bank akan menambahkan biaya transaksi sesuai metode pilihan Anda (misalnya 1,9% = Rp 194.180, sehingga total pembayaran di checkout menjadi Rp 10.414.180).'
+            },
+            {
+                q: 'Berapa estimasi biaya pemrosesan (MDR) dari bank atau penyedia limit?',
+                a: 'Biaya pemrosesan transaksi bergantung pada metode pembayaran invoice yang dipilih: Kartu Kredit BCA/BNI/BRI/Mandiri berkisar 1,5%–1,9%, Bank Lainnya 1,6%–1,9%, AMEX 1,7%–2,1%, Merchant Digital (Tokopedia/Blibli/Shopee) 1,45%–1,9%, QRIS 0,7%, OVO 1,7%–1,9%, dan PayLater berkisar 1,9%–2,5%. Anda dapat mengecek simulasi rinciannya langsung pada kalkulator di atas.'
+            },
+            {
+                q: 'Apakah transaksi pencairan limit di LimitTunai aman dan legal?',
+                a: 'Aman. Transaksi dilakukan melalui tautan pembayaran invoice merchant resmi / payment gateway berlisensi yang diotorisasi langsung oleh Anda sendiri. Kami menerapkan kebijakan Zero-Credential sehingga tidak pernah meminta PIN, password akun, maupun kode CVV kartu Anda.'
+            },
+            {
+                q: 'Berapa batas minimal dan maksimal pencairan limit serta syarat rekening tujuan?',
+                a: 'Minimal pencairan adalah Rp 500.000 dan maksimal hingga Rp 100.000.000 per hari. Demi keamanan, rekening bank atau e-wallet tujuan pencairan wajib atas nama pemilik yang sama dengan akun Kartu Kredit atau PayLater.'
+            }
+        ];
+
+        // State Kalkulator
+        let selectedPlatform = platforms[0];
+        let currentAmount = 10000000;
+        let currentCalcCategory = 'all';
+        let calcMode = 'net'; // 'net' = Target Dana Bersih, 'gross' = Total Limit Digesek
+
+        function formatRupiah(angka) {
+            return 'Rp ' + Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function formatNumberOnly(angka) {
+            return Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Helper Perhitungan Transparan (Invoice Diterbitkan = Dana Bersih + Jasa LimitTunai; Checkout = Invoice + Biaya Transaksi Gateway)
+        function calculateBreakdown() {
+            const sRate = selectedPlatform.serviceRate;
+            const gRate = selectedPlatform.gatewayRate;
+            let netCash = 0;
+            let serviceFee = 0;
+            let issuedInvoice = 0;
+            let gatewayFee = 0;
+            let totalCheckout = 0;
+
+            if (calcMode === 'net') {
+                // Pengguna menentukan Target Dana Bersih (misal Rp 10.000.000)
+                // Tagihan Invoice Diterbitkan = Target Dana Bersih + Biaya Layanan LimitTunai
+                netCash = currentAmount;
+                serviceFee = Math.round(netCash * sRate);
+                issuedInvoice = netCash + serviceFee;
+                // Saat checkout di gateway, dikenakan biaya transaksi dari nominal invoice
+                gatewayFee = Math.round(issuedInvoice * gRate);
+                totalCheckout = issuedInvoice + gatewayFee;
+            } else {
+                // Pengguna menentukan Total Pembayaran Akhir di Checkout
+                totalCheckout = currentAmount;
+                issuedInvoice = Math.round(totalCheckout / (1 + gRate));
+                gatewayFee = totalCheckout - issuedInvoice;
+                netCash = Math.round(issuedInvoice / (1 + sRate));
+                serviceFee = issuedInvoice - netCash;
+            }
+
+            return { netCash, serviceFee, issuedInvoice, gatewayFee, totalCheckout };
+        }
+
+        function setCalcMode(mode) {
+            calcMode = mode;
+            const netBtn = document.getElementById('mode-net-btn');
+            const grossBtn = document.getElementById('mode-gross-btn');
+            const inputLabel = document.getElementById('amount-input-label');
+
+            if (mode === 'net') {
+                netBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all flex items-center justify-center gap-1.5';
+                grossBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5';
+                inputLabel.textContent = 'Target Dana Bersih yang Ingin Diterima';
+            } else {
+                grossBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all flex items-center justify-center gap-1.5';
+                netBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5';
+                inputLabel.textContent = 'Total Pembayaran Akhir di Checkout';
+            }
+            updateCalculator();
+        }
+
+        // Render Pilihan Provider di Kalkulator
+        function renderPlatformButtons() {
+            const container = document.getElementById('platform-selector');
+            const filtered = currentCalcCategory === 'all' 
+                ? platforms 
+                : platforms.filter(p => p.category === currentCalcCategory);
+
+            container.innerHTML = filtered.map(p => {
+                const isSelected = p.id === selectedPlatform.id;
+                return `
+                    <button type="button" onclick="selectPlatform('${p.id}')"
+                        class="text-left p-3 rounded-2xl border-2 transition-all ${
+                            isSelected 
+                            ? 'border-sky-600 bg-sky-50/70 shadow-sm' 
+                            : 'border-slate-200/80 hover:border-slate-300 bg-white'
+                        }">
+                        <div class="flex justify-between items-center gap-1.5">
+                            <span class="font-bold text-xs ${isSelected ? 'text-navy-900' : 'text-slate-700'} truncate">${p.name}</span>
+                            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${isSelected ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                Jasa ${(p.serviceRate * 100).toFixed(1)}%
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center mt-1 gap-1">
+                            <p class="text-[11px] text-slate-500 truncate">${p.sub}</p>
+                            <span class="text-[10px] font-semibold text-amber-700 shrink-0">MDR ~${(p.gatewayRate * 100).toFixed(1)}%</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCalcCategory(cat) {
+            currentCalcCategory = cat;
+            document.querySelectorAll('.calc-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-white', 'text-navy-900', 'shadow-sm', 'font-bold');
+                    btn.classList.remove('text-slate-600', 'font-semibold');
+                } else {
+                    btn.classList.remove('bg-white', 'text-navy-900', 'shadow-sm', 'font-bold');
+                    btn.classList.add('text-slate-600', 'font-semibold');
+                }
+            });
+            renderPlatformButtons();
+        }
+
+        function selectPlatform(id) {
+            selectedPlatform = platforms.find(p => p.id === id) || platforms[0];
+            renderPlatformButtons();
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const { netCash, serviceFee, issuedInvoice, gatewayFee, totalCheckout } = calculateBreakdown();
+            const serviceRatePercent = (selectedPlatform.serviceRate * 100).toFixed(1) + '%';
+            const gatewayRatePercent = (selectedPlatform.gatewayRate * 100).toFixed(1) + '%';
+
+            document.getElementById('provider-category-tag').textContent = selectedPlatform.catLabel;
+            document.getElementById('selected-platform-title').textContent = selectedPlatform.name;
+            document.getElementById('selected-rate-pill').textContent = `Jasa ${serviceRatePercent}`;
+            
+            document.getElementById('summary-net-line').textContent = formatRupiah(netCash);
+            document.getElementById('summary-service-rate').textContent = serviceRatePercent;
+            document.getElementById('summary-service-fee').textContent = '+ ' + formatRupiah(serviceFee);
+            document.getElementById('summary-invoice-issued').textContent = formatRupiah(issuedInvoice);
+            document.getElementById('summary-gateway-rate').textContent = gatewayRatePercent;
+            document.getElementById('summary-gateway-fee').textContent = '+ ' + formatRupiah(gatewayFee);
+            document.getElementById('summary-time').textContent = selectedPlatform.time;
+
+            const boxLabel = document.getElementById('highlight-box-label');
+            const boxValue = document.getElementById('highlight-box-value');
+            const boxSub = document.getElementById('highlight-box-sub');
+            const highlightBox = document.getElementById('summary-highlight-box');
+
+            if (calcMode === 'net') {
+                highlightBox.className = 'bg-white border-2 border-sky-500/40 rounded-2xl p-5 shadow-sm mb-4';
+                boxLabel.textContent = 'Est. Total Akhir Dibayar di Checkout';
+                boxValue.className = 'font-heading font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight tabular-nums';
+                boxValue.textContent = formatRupiah(totalCheckout);
+                boxSub.innerHTML = `Tagihan invoice diterbitkan sebesar <strong class="text-sky-700">${formatRupiah(issuedInvoice)}</strong> (Dana Bersih + Jasa ${serviceRatePercent}), lalu ditambah biaya transaksi gateway ${gatewayRatePercent} (<strong>${formatRupiah(gatewayFee)}</strong>) saat checkout.`;
+            } else {
+                highlightBox.className = 'bg-white border-2 border-emerald-500/40 rounded-2xl p-5 shadow-sm mb-4';
+                boxLabel.textContent = 'Estimasi Dana Bersih Masuk Rekening';
+                boxValue.className = 'font-heading font-extrabold text-3xl sm:text-4xl text-emerald-600 tracking-tight tabular-nums';
+                boxValue.textContent = formatRupiah(netCash);
+                boxSub.innerHTML = `Dari total bayar checkout <strong class="text-navy-900">${formatRupiah(totalCheckout)}</strong> (Nominal Invoice <strong class="text-sky-700">${formatRupiah(issuedInvoice)}</strong> + biaya gateway ${gatewayRatePercent}).`;
+            }
+        }
+
+        // Input & Slider Event Listeners
+        const amountInput = document.getElementById('amount-input');
+        const amountSlider = document.getElementById('amount-slider');
+
+        amountInput.addEventListener('input', (e) => {
+            let raw = e.target.value.replace(/[^0-9]/g, '');
+            let num = parseInt(raw || '0', 10);
+            if (num > 100000000) num = 100000000;
+            currentAmount = num;
+            e.target.value = num > 0 ? formatNumberOnly(num) : '';
+            if (num >= 500000) amountSlider.value = num;
+            updateCalculator();
+        });
+
+        amountInput.addEventListener('blur', () => {
+            if (currentAmount < 500000) {
+                currentAmount = 500000;
+                amountInput.value = formatNumberOnly(currentAmount);
+                amountSlider.value = currentAmount;
+                updateCalculator();
+            }
+        });
+
+        amountSlider.addEventListener('input', (e) => {
+            currentAmount = parseInt(e.target.value, 10);
+            amountInput.value = formatNumberOnly(currentAmount);
+            updateCalculator();
+        });
+
+        function setQuickAmount(val) {
+            currentAmount = val;
+            amountInput.value = formatNumberOnly(val);
+            amountSlider.value = val;
+            updateCalculator();
+        }
+
+        // 4. Render Grid Layanan & Platform
+        function renderServices(filter = 'all') {
+            const grid = document.getElementById('services-grid');
+            const filtered = filter === 'all' ? servicesData : servicesData.filter(s => s.category === filter);
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-card hover:border-sky-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-11 h-11 rounded-2xl ${s.color} flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${s.badge}</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-navy-900 mb-3 leading-snug">${s.name}</h3>
+                        <div class="space-y-2 text-xs text-slate-600 mb-5">
+                            <div class="flex justify-between py-1 border-b border-slate-100">
+                                <span>Struktur Biaya:</span>
+                                <span class="font-bold text-emerald-600 text-right">${s.rate}</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-100">
+                                <span>Limit Maksimal:</span>
+                                <span class="font-semibold text-navy-900">${s.maxLimit}</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span>Estimasi Cair:</span>
+                                <span class="font-semibold text-sky-600">${s.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openApplyModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 group-hover:bg-navy-900 text-navy-900 group-hover:text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                        <span>Cairkan Sekarang</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterServices(cat) {
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                if (tab.dataset.filter === cat) {
+                    tab.className = 'service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition-all';
+                } else {
+                    tab.className = 'service-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
+                }
+            });
+            renderServices(cat);
+        }
+
+        // 5. Render FAQ Accordion
+        function renderFAQ() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = faqData.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
+                    <button type="button" onclick="toggleFAQ(${idx})" class="w-full px-6 py-4 text-left flex justify-between items-center gap-4 hover:bg-slate-50/80 transition-colors">
+                        <span class="font-heading font-bold text-sm sm:text-base text-navy-900">${item.q}</span>
+                        <i data-lucide="chevron-down" id="faq-icon-${idx}" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-answer-${idx}" class="${idx === 0 ? '' : 'hidden'} px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFAQ(idx) {
+            const ans = document.getElementById(`faq-answer-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Modal & Live Tracking Logic
+        const applyModal = document.getElementById('apply-modal');
+        const applyForm = document.getElementById('apply-form');
+        const applySuccess = document.getElementById('apply-success');
+        let trackingTimers = [];
+
+        function populateModalProviders() {
+            const select = document.getElementById('modal-provider-select');
+            select.innerHTML = platforms.map(p => 
+                `<option value="${p.id}" ${p.id === selectedPlatform.id ? 'selected' : ''}>${p.name} (Jasa ${(p.serviceRate * 100).toFixed(1)}% | MDR ~${(p.gatewayRate * 100).toFixed(1)}%)</option>`
+            ).join('');
+        }
+
+        function updateModalSummaryBox() {
+            const { netCash, serviceFee, issuedInvoice, gatewayFee, totalCheckout } = calculateBreakdown();
+            document.getElementById('modal-net-display').textContent = formatRupiah(netCash);
+            document.getElementById('modal-invoice-display').textContent = `Invoice: ${formatRupiah(issuedInvoice)}`;
+            document.getElementById('modal-platform-badge').textContent = `${selectedPlatform.name}`;
+            document.getElementById('modal-fee-breakdown').innerHTML = `
+                <span>Jasa (${(selectedPlatform.serviceRate * 100).toFixed(1)}%): <strong>${formatRupiah(serviceFee)}</strong></span>
+                <span>Est. Checkout (${(selectedPlatform.gatewayRate * 100).toFixed(1)}%): <strong>${formatRupiah(totalCheckout)}</strong></span>
+            `;
+            document.getElementById('modal-amount-label').textContent = calcMode === 'net' ? 'Target Dana Bersih (Rp)' : 'Total Bayar Checkout (Rp)';
+        }
+
+        function syncModalCalc() {
+            const val = document.getElementById('modal-provider-select').value;
+            selectPlatform(val);
+            updateModalSummaryBox();
+        }
+
+        function syncModalAmountInput(inputEl) {
+            let raw = inputEl.value.replace(/[^0-9]/g, '');
+            let num = parseInt(raw || '0', 10);
+            if (num > 100000000) num = 100000000;
+            currentAmount = num;
+            inputEl.value = num > 0 ? formatNumberOnly(num) : '';
+            amountInput.value = inputEl.value;
+            if (num >= 500000) amountSlider.value = num;
+            updateCalculator();
+            updateModalSummaryBox();
+        }
+
+        function openApplyModal() {
+            populateModalProviders();
+            document.getElementById('modal-amount-input').value = formatNumberOnly(currentAmount);
+            updateModalSummaryBox();
+
+            applyForm.classList.remove('hidden');
+            applySuccess.classList.add('hidden');
+            document.getElementById('copy-feedback').classList.add('hidden');
+            
+            applyModal.classList.remove('hidden');
+            applyModal.classList.add('flex');
+        }
+
+        function closeApplyModal() {
+            trackingTimers.forEach(t => clearTimeout(t));
+            applyModal.classList.add('hidden');
+            applyModal.classList.remove('flex');
+        }
+
+        let generatedTicketString = '';
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            if (currentAmount < 500000) currentAmount = 500000;
+
+            const name = document.getElementById('applicant-name').value;
+            const bank = document.getElementById('applicant-bank').value;
+            const acc = document.getElementById('applicant-acc').value;
+            const wa = document.getElementById('applicant-wa').value;
+            
+            const { netCash, serviceFee, issuedInvoice, gatewayFee, totalCheckout } = calculateBreakdown();
+            const ticketCode = '#LT-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('ticket-id-display').textContent = ticketCode;
+
+            generatedTicketString = `Halo Advisor LimitTunai, konfirmasi pengajuan ${ticketCode}:\n• Nama: ${name}\n• Metode Limit: ${selectedPlatform.name}\n• Target Dana Bersih: ${formatRupiah(netCash)}\n• Biaya Jasa LimitTunai: ${formatRupiah(serviceFee)}\n• Nominal Tagihan Invoice: ${formatRupiah(issuedInvoice)}\n• Est. Biaya Transaksi Gateway: ${formatRupiah(gatewayFee)}\n• Est. Total Checkout: ${formatRupiah(totalCheckout)}\n• Tujuan Pencairan: ${bank} - ${acc}\n• WhatsApp: ${wa}`;
+
+            // Set direct WhatsApp link ke CS LimitTunai (085178253165 -> 6285178253165)
+            const csWhatsAppNumber = '6285178253165';
+            const waUrl = `https://wa.me/${csWhatsAppNumber}?text=${encodeURIComponent(generatedTicketString)}`;
+            const waBtn = document.getElementById('wa-direct-btn');
+            if (waBtn) {
+                waBtn.href = waUrl;
+            }
+
+            document.getElementById('wa-preview-box').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Pemilik Rekening:</span><strong class="text-navy-900">${name}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Metode Pembayaran:</span><strong class="text-navy-900">${selectedPlatform.name}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Nominal Invoice Diterbitkan:</span><strong class="text-sky-700 tabular-nums">${formatRupiah(issuedInvoice)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Est. Total Bayar Checkout:</span><strong class="text-navy-900 tabular-nums">${formatRupiah(totalCheckout)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Dana Bersih Diterima:</span><strong class="text-emerald-600 tabular-nums">${formatRupiah(netCash)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Tujuan Transfer:</span><strong class="text-navy-900">${bank} • ${acc}</strong></div>
+            `;
+
+            applyForm.classList.add('hidden');
+            applySuccess.classList.remove('hidden');
+            startTrackingSimulation();
+        }
+
+        function startTrackingSimulation() {
+            trackingTimers.forEach(t => clearTimeout(t));
+            const s2 = document.getElementById('track-step-2');
+            const s3 = document.getElementById('track-step-3');
+            const s4 = document.getElementById('track-step-4');
+
+            // Reset state
+            s2.className = 'flex items-center gap-2.5 text-sky-700 font-semibold';
+            s2.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-sky-600 animate-spin shrink-0"></i><span>2. Menyiapkan Tautan Merchant Resmi...</span>`;
+            s3.className = 'flex items-center gap-2.5 text-slate-400';
+            s3.innerHTML = `<i data-lucide="circle" class="w-4 h-4 shrink-0"></i><span>3. Otorisasi Pembayaran oleh Nasabah</span>`;
+            s4.className = 'flex items-center gap-2.5 text-slate-400';
+            s4.innerHTML = `<i data-lucide="circle" class="w-4 h-4 shrink-0"></i><span>4. Transfer Instan BI-FAST ke Rekening</span>`;
+            lucide.createIcons();
+
+            trackingTimers.push(setTimeout(() => {
+                s2.className = 'flex items-center gap-2.5 text-emerald-700 font-semibold';
+                s2.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>2. Tautan Merchant Resmi Siap</span>`;
+                s3.className = 'flex items-center gap-2.5 text-sky-700 font-semibold';
+                s3.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-sky-600 animate-spin shrink-0"></i><span>3. Menunggu Konfirmasi WhatsApp Anda...</span>`;
+                lucide.createIcons();
+            }, 2200));
+        }
+
+        function copyTicketText() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = generatedTicketString;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const fb = document.getElementById('copy-feedback');
+            fb.textContent = 'Detail tiket berhasil disalin ke clipboard!';
+            fb.classList.remove('hidden');
+        }
+
+        function simulateWhatsAppRedirect() {
+            copyTicketText();
+            const fb = document.getElementById('copy-feedback');
+            fb.textContent = 'Detail tiket tersalin! Membuka WhatsApp CS LimitTunai (0851-7825-3165)...';
+            fb.classList.remove('hidden');
+        }
+
+        // Initial Render
+        renderPlatformButtons();
+        updateCalculator();
+        renderServices('all');
+        renderFAQ();
+    </script>
+</body>
+</html>
